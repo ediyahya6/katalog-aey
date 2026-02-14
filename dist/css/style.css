@@ -1,0 +1,501 @@
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden; /* Mencegah halaman bisa digeser ke samping */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Poppins", serif;
+}
+body {
+  background-color: #f1f1f1;
+}
+.container {
+  width: 80%;
+  margin-inline: auto;
+}
+
+@media (max-width: 992px) {
+  .container {
+    width: 90%;
+  }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed; /* Membuat navbar tetap di posisinya */
+  top: 0; /* Menempel di bagian paling atas layar */
+  width: 100%; /* Memastikan lebar full */
+  z-index: 1000; /* Memastikan berada di atas konten lain */
+  background-color: #ffffff;
+  padding: 10px 0 10px 0;
+}
+.navbar-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar-box .menu {
+  display: flex;
+  gap: 50px;
+}
+.navbar-box .menu li {
+  list-style-type: none;
+}
+.navbar-box .menu li a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+.navbar-box .menu li a:hover {
+  border-bottom: 3px solid #e67e22;
+}
+.navbar-box .ri-menu-3-line {
+  display: none;
+  font-weight: bold;
+}
+@media (max-width: 768px) {
+  .navbar-box .menu {
+    position: absolute;
+    top: 100%; /* Muncul tepat di bawah navbar */
+    right: -100%; /* Sembunyi di kanan layar */
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(241, 241, 241, 0.95);
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    transition: 0.4s all ease;
+    gap: 30px; /* Jarak antar menu lebih lega di mobile */
+  }
+
+  /* Saat class menu-active ditambahkan lewat JS */
+  .navbar-box .menu.menu-active {
+    right: 0;
+  }
+
+  .navbar-box .ri-menu-3-line {
+    display: block; /* Pastikan icon muncul di mobile */
+    font-size: 28px;
+    cursor: pointer;
+  }
+}
+/* Sembunyikan icon hamburger di Desktop */
+@media (min-width: 769px) {
+  .navbar-box .ri-menu-3-line {
+    display: none;
+  }
+}
+/* Navbar */
+
+/* Carousel */
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  height: 400px;
+  padding: 80px 0 0px 0;
+  display: flex;
+  justify-content: center; /* Rata tengah horizontal */
+  align-items: center; /* Rata tengah vertikal */
+}
+.slides {
+  display: none;
+  width: 100%;
+}
+.slides.active {
+  display: block;
+}
+.slides img {
+  object-fit: cover;
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .carousel {
+    width: 100%;
+    overflow: hidden;
+    height: 200px;
+    padding: 50px 0 0 0;
+  }
+  .slides {
+    display: none;
+    width: 100%;
+  }
+  .slides img {
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+/* Service Box */
+.service-flex {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+}
+.service-box {
+  border: 1px solid #eee;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.service-box i {
+  font-size: 3rem; /* Ukuran icon */
+  color: #e67e22;
+  margin-bottom: 20px; /* KUNCI: Memberikan jarak antara icon dan teks di bawahnya */
+  transition: transform 0.3s ease;
+}
+.service-box p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0; /* Reset margin agar jarak hanya diatur oleh icon */
+}
+.service-box:hover i {
+  transform: translateY(-10px); /* Icon sedikit naik saat disentuh */
+}
+
+/* Styling Kolom Pencarian */
+.search-container {
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  padding: 0 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.search-box i {
+  color: #888;
+  margin-right: 10px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+}
+/* Container utama untuk meratakan ke tengah */
+.filter-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 20px 10px;
+  margin-bottom: 20px;
+}
+
+/* Row tombol filter */
+.filter-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Desain tombol standar (Abu-abu seperti di gambar) */
+.filter-buttons .btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 50px; /* Membuat bentuk Pill/Lonjong */
+  background-color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  display: inline-block;
+  width: auto;
+}
+
+/* Efek Hover */
+.filter-buttons .btn:hover {
+  background-color: #e67e22;
+  transform: translateY(-2px);
+}
+
+/* Desain tombol saat AKTIF (Biru menyala seperti di gambar) */
+.filter-buttons .btn.active {
+  background-color: #e67e22;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.sub-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 25px;
+  display: none;
+}
+.btn-sub {
+  padding: 5px 15px;
+  border: 1px solid #e67e22;
+  background: transparent;
+  color: #e67e22;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.btn-sub.active {
+  background: #e67e22;
+  color: white;
+}
+@media (max-width: 768px) {
+  .filter-buttons {
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+  }
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr; /* KUNCI: Membuat semua kotak dalam satu baris tingginya sama */
+  gap: 25px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+/* Style untuk Container Pagination */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 40px 0;
+}
+.page-btn {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.page-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.page-btn:hover:not(.active) {
+  background: #f0f0f0;
+}
+.page-btn:disabled {
+  background-color: #eee;
+  color: #ccc;
+  cursor: not-allowed;
+  border-color: #ddd;
+}
+
+.page-btn i {
+  font-size: 12px;
+}
+
+.product-card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column; /* Konten disusun ke bawah */
+  height: 100%;
+  text-align: center;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px); /* Muncul sedikit dari bawah */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Class pembantu untuk JavaScript */
+.grid-fade-out {
+  opacity: 0;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+/* Memastikan Gambar Produk Proporsional */
+.img-container {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Gambar tidak penyok/gepeng */
+}
+/* RESPONSIF MOBILE */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Tablet: 2 Kolom */
+@media (max-width: 992px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+
+.img-container img:hover {
+  transform: scale(1.2);
+}
+.product-card h3 {
+  font-size: 1.1rem;
+  margin: 15px 0 10px 0;
+  min-height: 2.8em; /* Ruang untuk 2 baris teks agar tombol sejajar */
+  display: -webkit-box;
+  overflow: hidden;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+.info .kode {
+  font-size: 11px; /* UKURAN KECIL */
+  color: #999;
+  text-transform: uppercase;
+}
+.info .price {
+  font-size: 1.1rem;
+  color: #27ae60;
+  font-weight: bold;
+}
+.product-card button {
+  margin-top: auto;
+  width: 100%;
+  padding: 12px;
+  background: #25d366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+}
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80%;
+  margin-top: 5%;
+}
+/* Style untuk pesan produk kosong */
+.no-product {
+  grid-column: 1 / -1; /* Memaksa pesan mengambil seluruh lebar grid */
+  text-align: center;
+  padding: 50px 20px;
+  color: #888;
+}
+
+.no-product i {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  color: #ccc;
+}
+
+.no-product p {
+  font-size: 1.2rem;
+  font-style: italic;
+}
+/* footer */
+.footer {
+  background-color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer p span {
+  font-weight: bold;
+  color: #e67e22;
+}
+.footer .box:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.footer .box button {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto; /* Memaksa tombol ke posisi paling bawah kartu */
+}
+.footer .box i {
+  cursor: pointer;
+}
+.footer .box i:hover {
+  color: #e67e22;
+  transform: translateY(-10px); /* Icon sedikit naik saat disentuh */
+}
+@media (max-width: 768px) {
+  .footer {
+    gap: 20px;
+  }
+  .footer p {
+    font-size: 12px;
+  }
+  .footer .box:nth-child(2) {
+    gap: 10px;
+  }
+}
+/* footer */
